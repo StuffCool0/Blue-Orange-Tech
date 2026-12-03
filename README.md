@@ -6,7 +6,7 @@ business, built with **Next.js 15 + TypeScript + Tailwind CSS v4**.
 - **9 public pages** (Home, About, Services + 6 detail pages, Industries, Projects, Support, Contact, **Products**)
 - **Product catalogue with quotation flow** — visitors add products to a quote list and submit one quote request
 - **Working contact, support-ticket and quote-request forms** with server-side validation
-- **PostgreSQL database** via Prisma ORM, running in Docker for local development
+- **Cloudflare D1 (SQLite) database** for form submissions, deployed with the Worker
 - **Admin dashboard** to review quote requests, enquiries and tickets
 - **SEO**: per-page metadata, Open Graph, `sitemap.xml`, `robots.txt`, JSON-LD organization schema
 - **Fully responsive** (desktop / tablet / mobile), sticky header with services dropdown, WhatsApp float button
@@ -15,27 +15,23 @@ business, built with **Next.js 15 + TypeScript + Tailwind CSS v4**.
 
 ## Quick start
 
-**Prerequisite:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) running (it hosts the PostgreSQL database).
+**Prerequisite:** [Node.js](https://nodejs.org/) 20+.
 
 ```bash
 npm install
-npm run dev        # auto-starts the DB container if needed → http://localhost:3000
+npm run dev        # http://localhost:3000 (D1 bindings via initOpenNextCloudflareForDev)
 ```
 
-Useful database commands:
+Useful database command (after authenticating Wrangler):
 
 ```bash
-npm run db:up      # start the PostgreSQL container
-npm run db:down    # stop it
-npm run db:push    # apply prisma/schema.prisma changes to the database
-npm run db:studio  # browse the data in Prisma Studio
+npm run db:init    # apply db/schema.sql to the remote D1 database
 ```
 
 Production:
 
 ```bash
-npm run build
-npm start
+npm run deploy     # build + deploy the Worker to Cloudflare
 ```
 
 ### Admin dashboard
@@ -73,14 +69,14 @@ Also update:
 
 ---
 
-## Database — PostgreSQL via Prisma
+## Database — Cloudflare D1
 
-Submissions are stored in **PostgreSQL** (official `postgres:17-alpine` container via
-`docker-compose.yml`) through **Prisma**. The schema — `Enquiry`, `Ticket`, `Quote`
-models — lives in `prisma/schema.prisma`; tables are `enquiries`, `tickets`, `quotes`.
+Submissions are stored in **Cloudflare D1** (SQLite), accessed by the Worker through the
+`DB` binding declared in `wrangler.jsonc`. Tables — `enquiries`, `tickets`, `quotes` —
+are defined in `db/schema.sql`.
 
 All database access is isolated in one module — `src/lib/store.ts` — so the API routes
-and admin dashboard don't touch Prisma directly:
+and admin dashboard never talk to D1 directly:
 
 ```
 POST /api/contact   → validate → src/lib/store.ts → enquiries table
@@ -89,19 +85,15 @@ POST /api/quote     → validate → src/lib/store.ts → quotes table
 POST /api/admin/login → cookie session (src/lib/admin-auth.ts)
 ```
 
-Connection details come from `DATABASE_URL` in `.env`:
+Apply the schema to an environment with:
 
+```bash
+npm run db:init
 ```
-DATABASE_URL="postgresql://technova:technova@127.0.0.1:5434/technova_it"
-```
 
-> **Port note:** this machine already runs a PostgreSQL service on 5432 and another
-> container on 5433, so the project's container maps to host port **5434**. Change the
-> port in `docker-compose.yml` + `.env` if those conflicts ever disappear. Use
-> `127.0.0.1`, not `localhost` (the Docker IPv6 proxy is unreliable on this host).
-
-**Switching to a managed Postgres in production** (Neon, Supabase, RDS…): change
-`DATABASE_URL` and run `npm run db:push` — no code changes needed.
+`initOpenNextCloudflareForDev()` in `next.config.ts` exposes the same D1 binding to
+`next dev`. The database is created in the Cloudflare dashboard (Storage & databases →
+D1) and its id is stored in `wrangler.jsonc`.
 
 ### How the quotation flow works
 
@@ -123,12 +115,12 @@ DATABASE_URL="postgresql://technova:technova@127.0.0.1:5434/technova_it"
 | Frontend   | Next.js 15 (App Router) + React 19 + TypeScript | —                                  |
 | Styling    | Tailwind CSS v4 (design tokens in `globals.css`) | —                                 |
 | Icons      | lucide-react                                   | —                                  |
-| Backend    | Next.js API routes (Node runtime)              | —                                  |
-| Database   | PostgreSQL 17 (Docker) + Prisma ORM            | Managed Postgres (Neon/Supabase/RDS) |
+| Backend    | Next.js API routes (Cloudflare Workers)        | —                                  |
+| Database   | Cloudflare D1 (SQLite)                         | Managed Postgres if you outgrow D1 |
 | Auth       | Signed-cookie demo (`src/lib/admin-auth.ts`)   | Auth.js with roles                 |
 | Email      | none yet                                       | Resend / SMTP on form submission   |
 | Storage    | none yet                                       | Cloudinary / S3 for case-study media |
-| Hosting    | runs anywhere Node + Docker run                | Vercel or your cloud               |
+| Hosting    | Cloudflare Workers (OpenNext)                  | —                                  |
 | Analytics  | none yet                                       | GA4 / Plausible snippet in layout  |
 
 ### Project layout
@@ -154,25 +146,24 @@ src/
 │   ├── icon.tsx                # string → lucide icon map (used by config data)
 │   └── site/                   # header, footer, hero, forms, FAQ, CTA band…
 ├── config/site.ts              # ★ ALL branding + content lives here
-├── lib/                        # store.ts (Prisma data access), admin-auth.ts
+├── lib/                        # store.ts (D1 data access), admin-auth.ts
 ├── types.ts
-prisma/schema.prisma            # DB models: Enquiry, Ticket, Quote
-docker-compose.yml              # local PostgreSQL container (port 5434)
-scripts/ensure-db.mjs           # auto-starts the DB before dev/start
+db/schema.sql                   # D1 tables: enquiries, tickets, quotes
+wrangler.jsonc                  # Worker config, D1 binding, custom domain
 ```
 
 ---
 
 ## Roadmap to production
 
-1. **Managed database** — point `DATABASE_URL` at Neon/Supabase/RDS, run
-   `npm run db:push`, and drop the local Docker container.
+1. **Database** — the site ships on Cloudflare D1. If you outgrow it, move the three
+   tables to Postgres and update `src/lib/store.ts` (only that module touches storage).
 2. **Email notifications** — send enquiry/ticket alerts with Resend or SMTP inside the
    two API routes.
 3. **Auth** — swap `admin-auth.ts` for Auth.js; add roles (admin/editor) and content
    management for services/projects.
 4. **Analytics** — add GA4 or Plausible to `src/app/layout.tsx`.
-5. **Deploy** — push to GitHub, import to Vercel; set `DATABASE_URL`,
-   `ADMIN_PASSWORD`, `NEXT_PUBLIC_SITE_URL`, `COOKIE_SECURE=true` in project env vars.
+5. **Deploy** — push to GitHub; Cloudflare Workers Builds deploys on every push to
+   `main`. Set `ADMIN_PASSWORD` as a Worker secret and keep `COOKIE_SECURE=true`.
 6. **Content** — replace sample testimonials, case studies, stats, the product
    catalogue and the placeholder phone/email/address in `src/config/site.ts`.

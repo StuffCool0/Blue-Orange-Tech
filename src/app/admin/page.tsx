@@ -53,8 +53,8 @@ export default async function AdminPage() {
         </div>
 
         <div className="mt-6 rounded-2xl border border-sky-200 bg-sky-50 px-5 py-4 text-sm text-sky-800">
-          <strong>PostgreSQL</strong> — submissions are stored in the Prisma/Postgres database
-          (docker-compose). Browse the data with <code>npm run db:studio</code>.
+          <strong>Cloudflare D1</strong> — form submissions are stored in the
+          database (SQLite). Tables are defined in <code>db/schema.sql</code>.
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -12,6 +12,18 @@
   ],
   "compatibility_date": "2026-11-29",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "vars": {
+    // Served over HTTPS by Cloudflare, so mark the admin cookie Secure.
+    "COOKIE_SECURE": "true"
+  },
+  "d1_databases": [
+    {
+      // Cloudflare D1 database that stores form submissions (see db/schema.sql).
+      "binding": "DB",
+      "database_name": "blue-orange-tech-db",
+      "database_id": "94eddaeb-40e7-4801-910b-394d8ebf134c"
+    }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
