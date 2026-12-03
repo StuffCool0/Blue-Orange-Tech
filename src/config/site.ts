@@ -12,13 +12,13 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   location: "Bhubaneswar, Odisha, India",
   contact: {
-    phone: "+91 9437549397",
-    phoneHref: "tel:+919437549397",
-    email: "hello@eplanet.in",
+    phone: "+91 9668977093",
+    phoneHref: "tel:+919668977093",
+    email: "blueorangetech.bot@gmail.com",
     address: "Panchasakha Nagar, Bhubaneswar, Odisha",
     hours: "Mon–Fri 8:30am–5:30pm · 24/7 for managed clients",
     // Digits only, international format, no "+". Replace with your real number.
-    whatsapp: "919437549397",
+    whatsapp: "919668977093",
     whatsappMessage: "Hi Blue Orange Tech, I'd like to discuss an IT project.",
   },
   socials: [
