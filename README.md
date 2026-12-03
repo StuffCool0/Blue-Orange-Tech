@@ -1,4 +1,4 @@
-# Technova IT — IT Solutions Company Website
+# Blue Orange Tech — IT Solutions Company Website
 
 A complete, production-ready company website for an IT solutions & technology services
 business, built with **Next.js 15 + TypeScript + Tailwind CSS v4**.

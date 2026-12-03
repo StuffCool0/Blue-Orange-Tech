@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { site } from "@/config/site";
 
 /* Shared class recipes so buttons/cards stay identical everywhere */
 
@@ -19,20 +20,11 @@ export const card =
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="ePlanet — home">
+    <Link href="/" className="flex items-center gap-2.5" aria-label={`${site.name} — home`}>
       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-navy-700 to-navy-950 shadow-md shadow-navy-900/20">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.6" fill="#247BFF" />
-          <ellipse
-            cx="12"
-            cy="12"
-            rx="9.5"
-            ry="3.6"
-            stroke="#8AB4FF"
-            strokeWidth="1.4"
-            transform="rotate(-25 12 12)"
-          />
-          <circle cx="19.8" cy="7.9" r="1.5" fill="#8AB4FF" />
+          <circle cx="9" cy="12" r="5.25" stroke="#60A5FA" strokeWidth="2.2" />
+          <circle cx="15" cy="12" r="5.25" stroke="#FB923C" strokeWidth="2.2" />
         </svg>
       </span>
       <span
@@ -40,7 +32,7 @@ export function Logo({ light = false }: { light?: boolean }) {
           light ? "text-white" : "text-navy-900"
         }`}
       >
-        <span className={light ? "text-brand-400" : "text-brand-500"}>e</span>planet
+        {site.name}
       </span>
     </Link>
   );

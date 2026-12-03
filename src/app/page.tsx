@@ -87,7 +87,7 @@ export default function HomePage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-                <span className="ml-3 text-xs font-medium text-slate-400">network-status — eplanet</span>
+                <span className="ml-3 text-xs font-medium text-slate-400">network-status — blue-orange-tech</span>
               </div>
               <div className="space-y-2.5">
                 {statusRows.map((r) => (
@@ -160,9 +160,9 @@ export default function HomePage() {
           <Reveal>
             <SectionHeading
               align="left"
-              eyebrow="Why ePlanet"
+              eyebrow="Why Blue Orange Tech"
               title="Technology handled properly, from day one."
-              sub="We built ePlanet around a simple idea: businesses shouldn't need to think about their technology — it should just work, securely, every day."
+              sub="We built Blue Orange Tech around a simple idea: businesses shouldn't need to think about their technology — it should just work, securely, every day."
             />
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {whyChooseUs.map((w) => (

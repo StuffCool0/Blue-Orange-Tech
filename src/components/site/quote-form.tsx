@@ -173,7 +173,7 @@ export default function QuoteRequestView() {
               {site.contact.phone}
             </a>
             <a
-              href={whatsappHref("Hi ePlanet, I'd like a quotation for IT products.")}
+              href={whatsappHref("Hi Blue Orange Tech, I'd like a quotation for IT products.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-95"

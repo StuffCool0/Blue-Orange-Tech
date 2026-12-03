@@ -10,7 +10,7 @@ import { card, container } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Projects & Case Studies",
   description:
-    "A selection of IT projects delivered by ePlanet — network modernisation, ERP builds, cloud migrations, security overhauls and managed IT.",
+    "A selection of IT projects delivered by Blue Orange Tech — network modernisation, ERP builds, cloud migrations, security overhauls and managed IT.",
 };
 
 export default function ProjectsPage() {

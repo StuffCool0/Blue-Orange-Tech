@@ -4,8 +4,8 @@
 /* ------------------------------------------------------------------ */
 
 export const site = {
-  name: "ePlanet",
-  legalName: "ePlanet IT Solutions",
+  name: "Blue Orange Tech",
+  legalName: "Blue Orange Tech",
   tagline: "Your Complete IT Partner",
   description:
     "IT infrastructure, software development, networking, cybersecurity and business technology solutions — all under one roof.",
@@ -19,7 +19,7 @@ export const site = {
     hours: "Mon–Fri 8:30am–5:30pm · 24/7 for managed clients",
     // Digits only, international format, no "+". Replace with your real number.
     whatsapp: "919437549397",
-    whatsappMessage: "Hi ePlanet, I'd like to discuss an IT project.",
+    whatsappMessage: "Hi Blue Orange Tech, I'd like to discuss an IT project.",
   },
   socials: [
     { label: "LinkedIn", href: "#" },
@@ -338,7 +338,7 @@ export const faqs = [
 export const testimonials = [
   {
     quote:
-      "ePlanet rebuilt our network across three sites. Downtime went from a weekly event to virtually zero — and the monthly report means we always know where we stand.",
+      "Blue Orange Tech rebuilt our network across three sites. Downtime went from a weekly event to virtually zero — and the monthly report means we always know where we stand.",
     name: "Operations Manager",
     role: "Multi-site Retail Group",
   },

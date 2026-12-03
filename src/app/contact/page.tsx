@@ -9,7 +9,7 @@ import { container } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Talk to ePlanet about your next IT project. Phone, email, WhatsApp or the contact form — we respond within one business day.",
+    "Talk to Blue Orange Tech about your next IT project. Phone, email, WhatsApp or the contact form — we respond within one business day.",
 };
 
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -127,7 +127,7 @@ export default function ContactPage() {
               </div>
               <div className="min-h-[320px] bg-slate-100">
                 <iframe
-                  title="Map showing ePlanet at Panchasakha Nagar, Bhubaneswar"
+                  title="Map showing Blue Orange Tech at Panchasakha Nagar, Bhubaneswar"
                   src="https://www.google.com/maps?q=Panchasakha%20Nagar%2C%20Bhubaneswar%2C%20Odisha&output=embed"
                   className="h-full min-h-[320px] w-full border-0"
                   loading="lazy"
