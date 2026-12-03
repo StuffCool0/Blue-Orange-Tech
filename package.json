@@ -6,7 +6,7 @@
     "predev": "node scripts/ensure-db.mjs",
     "dev": "next dev",
     "prestart": "node scripts/ensure-db.mjs",
-    "build": "next build",
+    "build": "opennextjs-cloudflare build",
     "start": "next start",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
